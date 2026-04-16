@@ -13,6 +13,11 @@ Gotowy plik instalacyjny znajduje się w folderze:
 3. Import: Otwórz Android Studio i wybierz **File > Open** (tu otwierasz rozpakowany folder).
 4. Synchronizacja: Poczekaj na zakończenie synchronizacji Gradle (może to potrwać kilka minut).
 5. Uruchomienie: Podłącz telefon z włączonym trybem debugowania USB lub uruchom emulator, a następnie kliknij zieloną ikonę "Run" (Play).
+6. Konfiguracja API: Projekt do poprawnego działania wymaga klucza API. Ze względów bezpieczeństwa klucz nie jest dołączony do repozytorium.
+    ### Instrukcja:
+    1. Uzyskaj własny klucz API u dostawcy.
+    2. W głównym folderze projektu otwórz/stwórz plik `local.properties`. Uzupełnij nim linię 11: MAPS_API_KEY="twój_klucz_tutaj".
+    3. W pliku ANdroidManifest.xml uzupełnij linię 22: android:value="twoj_klucz_tutaj" />
 
 # Konfiguracja Firebase
 Aplikacja korzysta z usług Firebase Auth oraz Realtime Database. Aby skonfigurować własną instancję:
