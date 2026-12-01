@@ -10,8 +10,8 @@ import androidx.room.PrimaryKey
  * @property petId Identyfikator zwierzęcia, z którym powiązana jest notatka.
  * @property content Treść tekstowa notatki.
  * @property date Data utworzenia lub edycji notatki.
+ * @property ownerId Identyfikator właściciela notatki.
  */
-
 @Entity(tableName = "pet_notes")
 data class PetNote(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
