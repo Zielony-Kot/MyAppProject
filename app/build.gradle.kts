@@ -100,6 +100,8 @@ dependencies {
     implementation("com.google.maps.android:maps-compose:8.3.0")
     implementation("com.google.android.gms:play-services-maps:20.0.0")
 
+    implementation("androidx.fragment:fragment-ktx:1.8.9")
+
     // Testy jednostkowe
     testImplementation(libs.junit)
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
