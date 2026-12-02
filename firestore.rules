@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Firestore Database → Reguły → Opublikuj.
+// Każdy użytkownik widzi i zmienia TYLKO swoje zwierzęta.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function validPet(data) {
+      return data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 30
+        && data.species is string && data.species.size() > 0
+        && data.breed is string && data.breed.size() <= 40;
+    }
+
+    match /pets/{petId} {
+      allow read, delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if signedIn() && validPet(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && validPet(request.resource.data);
+    }
+
+    // Wszystko inne – zablokowane
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
